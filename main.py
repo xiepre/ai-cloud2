@@ -1,0 +1,21 @@
+from fastapi import FastAPI
+from pydantic import BaseModel
+from openai import OpenAI
+
+app = FastAPI()
+
+client = OpenAI(api_key="你的API_KEY")
+
+class Request(BaseModel):
+    message: str
+
+@app.post("/chat")
+def chat(req: Request):
+    response = client.chat.completions.create(
+        model="gpt-4o-mini",
+        messages=[
+            {"role": "system", "content": "你是一個聰明、直接的AI助手"},
+            {"role": "user", "content": req.message}
+        ]
+    )
+    return {"response": response.choices[0].message.content}
