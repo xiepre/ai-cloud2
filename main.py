@@ -1,13 +1,18 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
 from openai import OpenAI
+import os
 
 app = FastAPI()
 
-client = OpenAI(api_key="你的API_KEY")
+client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
 class Request(BaseModel):
     message: str
+
+@app.get("/")
+def home():
+    return {"msg": "OK"}
 
 @app.post("/chat")
 def chat(req: Request):
